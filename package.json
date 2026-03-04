@@ -3,7 +3,7 @@
     "displayName": "File Time Spent Tracker",
     "description": "Track how much time you spend working on each file. View detailed time reports, daily summaries, and export your data.",
     "version": "1.0.0",
-    "publisher": "saikiran",
+    "publisher": "SaikiranRko",
     "engines": {
         "vscode": "^1.80.0"
     },
