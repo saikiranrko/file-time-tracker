@@ -1,0 +1,112 @@
+{
+  "name": "file-time-tracker",
+  "displayName": "File Time Spent Tracker",
+  "description": "Track how much time you spend working on each file. View detailed time reports, daily summaries, and export your data.",
+  "version": "1.0.0",
+  "publisher": "saikiran",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "time tracking",
+    "productivity",
+    "file tracker",
+    "time spent",
+    "analytics",
+    "time logger"
+  ],
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1a1a2e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saikiran/file-time-tracker"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fileTimeTracker.showDashboard",
+        "title": "File Time Tracker: Show Dashboard",
+        "icon": "$(clock)"
+      },
+      {
+        "command": "fileTimeTracker.resetAll",
+        "title": "File Time Tracker: Reset All Data"
+      },
+      {
+        "command": "fileTimeTracker.resetCurrentFile",
+        "title": "File Time Tracker: Reset Current File"
+      },
+      {
+        "command": "fileTimeTracker.exportData",
+        "title": "File Time Tracker: Export Data as JSON"
+      },
+      {
+        "command": "fileTimeTracker.showCurrentFileTime",
+        "title": "File Time Tracker: Show Current File Time"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fileTimeTracker",
+          "title": "File Time Tracker",
+          "icon": "$(clock)"
+        }
+      ]
+    },
+    "views": {
+      "fileTimeTracker": [
+        {
+          "type": "webview",
+          "id": "fileTimeTracker.dashboardView",
+          "name": "Dashboard"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "File Time Tracker",
+      "properties": {
+        "fileTimeTracker.idleTimeout": {
+          "type": "number",
+          "default": 120,
+          "description": "Seconds of inactivity before tracking pauses (default: 120 seconds)"
+        },
+        "fileTimeTracker.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show time tracking info in the status bar"
+        },
+        "fileTimeTracker.trackUntitled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Track time spent on untitled/unsaved files"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "npx -y @vscode/vsce package",
+    "publish": "npx -y @vscode/vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
